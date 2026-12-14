@@ -1,0 +1,4 @@
+node_modules/
+# Özgün PNG çizimleri yalnızca yerelde tutulur. Oyun aynı adlı WebP dosyalarını kullanır.
+public/art/*.png
+!public/art/hanedan.png

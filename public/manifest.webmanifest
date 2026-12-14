@@ -1,0 +1,18 @@
+{
+  "name": "Hanedan · Osmanlı Padişahları Müzesi",
+  "short_name": "Hanedan",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b151c",
+  "theme_color": "#0c1319",
+  "lang": "tr",
+  "icons": [
+    {
+      "src": "art/hanedan.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

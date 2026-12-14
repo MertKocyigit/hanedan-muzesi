@@ -1,0 +1,9 @@
+{
+  "name": "hanedan",
+  "version": "3.1.0",
+  "description": "Hanedan • Osmanlı Padişahları Müzesi",
+  "type": "module",
+  "private": true,
+  "scripts": { "start": "node server.js", "test": "node --test" },
+  "engines": { "node": ">=18" }
+}

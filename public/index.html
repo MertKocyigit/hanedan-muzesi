@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0c1319">
+<meta name="description" content="Fenerli Çarşı’dan Osmanlı sarayına yürü. 36 padişahın izini sür ve altı salonun mühürlerini topla.">
+<meta property="og:title" content="Hanedan · Osmanlı Padişahları Müzesi">
+<meta property="og:description" content="Üç boyutlu bir müze gezisi. Çarşıdan içeri gir, portreleri keşfet ve altı mührü topla.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mertkocyigit.github.io/hanedan-muzesi/">
+<meta property="og:image" content="https://mertkocyigit.github.io/hanedan-muzesi/art/onizleme.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="675">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Hanedan">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="art/hanedan.png">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Hanedan · Osmanlı Padişahları Müzesi</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d2228'/%3E%3Cpath d='M16 1L20 6H26V12L31 16L26 20V26H20L16 31L12 26H6V20L1 16L6 12V6H12Z' stroke='%23efc577' fill='none'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<link rel="preload" as="image" href="art/sehir.webp" fetchpriority="high">
+<link rel="modulepreload" href="vendor/three.core.min.js">
+<link rel="modulepreload" href="vendor/three.module.min.js">
+<link rel="modulepreload" href="render.js"><link rel="modulepreload" href="museum.js">
+<link rel="modulepreload" href="city.js"><link rel="modulepreload" href="architecture.js">
+<link rel="modulepreload" href="exhibits.js"><link rel="modulepreload" href="plan.js">
+<link rel="modulepreload" href="tarih.js"><link rel="modulepreload" href="sources.js">
+<link rel="modulepreload" href="ui.js"><link rel="modulepreload" href="hatira.js">
+</head>
+<body>
+<main id="app">
+  <section id="start" aria-label="Ana menü">
+    <div id="sky"></div><div class="shade"></div><div id="embers"></div>
+    <div class="intro">
+      <div class="date"><i></i>1299 <span></span> 1922<i></i></div>
+      <h1>Osmanlı<br>Padişahları<br><em>Müzesi</em></h1>
+      <div class="actions">
+        <button class="primary" data-act="enter" id="enter"><span>Müzeye Gir</span><b data-icon="arrow"></b></button>
+        <button class="glass" data-act="map"><b data-icon="map"></b>Salonlar</button>
+      </div>
+    </div>
+    <button class="door" title="Müzeye gir" aria-label="Müzeye gir" data-act="enter"></button>
+    <footer><button data-act="help"><b data-icon="game"></b>Nasıl oynanır?</button><button data-act="seals"><b data-icon="seal"></b>Mühürler <span id="score">0 / 6</span></button></footer>
+  </section>
+  <section id="walk" hidden aria-label="Müze salonları">
+    <div id="view"></div><div class="vignette"></div>
+    <div id="reticle"></div>
+    <div id="navigator"><button id="plan" data-act="map" aria-label="Müze planını aç" title="Salonlar (M)"></button>
+    <button id="route" data-act="route"></button></div>
+    <div id="cinema"><button data-act="free" class="glass">Serbest gez</button><button class="glass" id="skip" data-act="skip">Kapıya geç</button></div>
+    <div id="joystick"><span></span></div>
+    <div class="guide">
+      <button class="glass round" data-act="previous" title="Önceki portre" aria-label="Önceki portre"><b data-icon="left"></b></button>
+      <button class="glass" id="inspect" data-act="inspect"></button>
+      <button class="glass round" data-act="next" title="Sonraki portre" aria-label="Sonraki portre"><b data-icon="right"></b></button>
+    </div>
+    <button id="hint" data-act="help"><b data-icon="game"></b> Kontroller</button>
+    <button id="hudSeals" data-act="seals"><b data-icon="seal"></b><span></span></button>
+    <div id="arrival" hidden></div>
+  </section>
+  <header>
+    <button id="brand" data-act="home" title="Ana menü"><span class="emblem"></span><span id="brandText">HANEDAN</span></button>
+    <nav>
+      <button class="glass" data-act="share" id="share" aria-label="Oyunu paylaş" title="Oyunu paylaş"><b data-icon="share"></b><span>Paylaş</span></button>
+      <button class="glass" id="mapBtn" data-act="map" hidden title="Salonlar (M)" aria-label="Salonlar"><b data-icon="map"></b><span>Salonlar</span></button>
+      <button class="glass round" data-act="sound" id="audio" aria-label="Sesi aç"></button>
+      <button class="glass round" data-act="screen" id="screen" title="Tam ekran" aria-label="Tam ekran"><b data-icon="expand"></b></button>
+      <button class="glass round" data-act="menu" id="menu" hidden title="Menü" aria-label="Menü"><b data-icon="bars"></b></button>
+    </nav>
+  </header>
+  <div id="notice" role="status"></div>
+  <div id="curtain" hidden><div class="emblem"></div><div id="loadingText" role="status">Müze açılıyor</div><button id="reload" data-act="reload" hidden class="glass">Yeniden başlat</button></div>
+</main>
+<dialog id="modal"></dialog>
+<script type="module" src="app.js"></script>
+</body></html>
